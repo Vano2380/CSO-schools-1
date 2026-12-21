@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Цифровая образовательная среда школы: расписание уроков, учебные материалы по классам, электронный дневник по информатике, проекты учеников и олимпиады.">
+  <title>Цифровая образовательная среда школы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-locked">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <!-- ===================== ВХОД ===================== -->
+  <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <p class="kicker">цифровая образовательная среда школы</p>
+      <h1 id="loginTitle">Вход для <span class="login-card__serif">учеников, родителей и персонала</span></h1>
+      <p class="login-card__lead">
+        Выберите, кто вы, и введите логин и пароль. У каждого входа свой доступ:
+        ученик и родитель видят только свой журнал, персонал может менять оценки.
+      </p>
+
+      <div class="login-roles" role="tablist" aria-label="Роль при входе">
+        <button class="login-role" type="button" role="tab" data-login-role="student" aria-selected="true">
+          <strong>Ученик</strong>
+          <small>свои оценки, задания и расписание</small>
+        </button>
+        <button class="login-role" type="button" role="tab" data-login-role="parent" aria-selected="false">
+          <strong>Родитель</strong>
+          <small>успеваемость ребёнка и домашние задания</small>
+        </button>
+        <button class="login-role" type="button" role="tab" data-login-role="staff" aria-selected="false">
+          <strong>Персонал</strong>
+          <small>все классы, правка оценок и выгрузка</small>
+        </button>
+      </div>
+
+      <form class="login-form" id="loginForm" novalidate>
+        <label>
+          <span>Логин</span>
+          <input id="loginName" type="text" autocomplete="username" placeholder="например, uchenik-7a-01">
+        </label>
+        <label>
+          <span>Пароль</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••">
+        </label>
+        <p class="login-error" id="loginError" hidden>Неверный логин или пароль для этой роли. Проверьте подсказку под формой.</p>
+        <button class="btn btn--primary login-submit" type="submit">Войти →</button>
+        <p class="login-hint" id="loginHint"></p>
+        <p class="login-note">
+          Демо-версия: аккаунты и сессии хранятся в браузере. Для настоящей защиты
+          персональных данных нужен сервер с авторизацией.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="На главную">
+        <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand__text">
+          <strong>Цифровая образовательная среда</strong>
+          <small>школа · информатика</small>
+        </span>
+      </a>
+
+      <div class="header-meta">
+        <span class="pulse" aria-hidden="true"></span>
+        обновлено <span id="headerUpdated">—</span>
+      </div>
+
+      <div class="account-chip" id="accountChip" hidden>
+        <span id="accountLabel"></span>
+        <button class="account-chip__logout" id="logoutBtn" type="button">Выйти</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <button class="nav-link is-active" type="button" data-section="home" aria-current="page"><span class="nav-link__num">01</span>Главная</button>
+        <button class="nav-link" type="button" data-section="schedule"><span class="nav-link__num">02</span>Расписание</button>
+        <button class="nav-link" type="button" data-section="materials"><span class="nav-link__num">03</span>Материалы</button>
+        <button class="nav-link" type="button" data-section="diary"><span class="nav-link__num">04</span>Дневник</button>
+        <button class="nav-link" type="button" data-section="projects"><span class="nav-link__num">05</span>Проекты</button>
+        <button class="nav-link" type="button" data-section="olympiads"><span class="nav-link__num">06</span>Конкурсы</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+
+    <!-- ===================== ГЛАВНАЯ ===================== -->
+    <section class="page is-active" id="home" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero__content">
+          <p class="kicker">школа · информатика и ИТ</p>
+          <h1 id="homeTitle">Добро пожаловать в <span class="hero__serif">цифровую среду</span> школы</h1>
+          <p class="hero__lead">
+            Здесь расписание уроков, материалы по классам, электронный дневник по информатике,
+            проекты учеников и олимпиады. Всё, что нужно на уроках и после них, собрано в одном месте.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" type="button" data-section="schedule">Расписание →</button>
+            <button class="btn btn--text" type="button" data-section="materials">Материалы <span aria-hidden="true">↗</span></button>
+            <button class="btn btn--text" type="button" data-assistant-open>Ассистент <span aria-hidden="true">✦</span></button>
+          </div>
+        </div>
+
+        <div class="hero__side">
+          <div class="code-window" aria-hidden="true">
+            <div class="code-window__bar">
+              <i></i><i></i><i></i>
+              <span>среда.js</span>
+            </div>
+<pre><code><span class="c-key">const</span> среда = {
+  классы:      <span class="c-str">'5–11'</span>,
+  информатика: <span class="c-str">'7–11'</span>,
+  дневник:     <span class="c-bool">true</span>
+};
+
+console.<span class="c-fn">log</span>(среда.дневник);</code></pre>
+          </div>
+          <div class="sticky-note">
+            перед контрольной<br>загляни в <b>материалы</b> ↗
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span>цифровая образовательная среда</span><i>✳</i><span>материалы по классам</span><i>✳</i><span>электронный дневник</span><i>✳</i><span>олимпиады и конкурсы</span><i>✳</i>
+          </div>
+          <div class="ticker__group">
+            <span>цифровая образовательная среда</span><i>✳</i><span>материалы по классам</span><i>✳</i><span>электронный дневник</span><i>✳</i><span>олимпиады и конкурсы</span><i>✳</i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Короткая статистика">
+        <div class="stat"><span class="stat__num">01</span><span class="stat__value" id="statLessons">—</span><span class="stat__label">уроков информатики в неделю</span></div>
+        <div class="stat"><span class="stat__num">02</span><span class="stat__value" id="statMaterials">—</span><span class="stat__label">материалов в библиотеке</span></div>
+        <div class="stat"><span class="stat__num">03</span><span class="stat__value" id="statProjects">—</span><span class="stat__label">работ учеников</span></div>
+        <div class="stat"><span class="stat__num">04</span><span class="stat__value" id="statOlympiads">—</span><span class="stat__label">конкурсов в плане</span></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="kicker">доска объявлений</span>
+          <h2>Что нового</h2>
+        </div>
+        <span class="section-head__meta" id="updatesRange">—</span>
+      </div>
+
+      <div class="announcements" id="announcementsList"></div>
+
+      <div class="pin-note">
+        <span class="pin-note__icon" aria-hidden="true">⏰</span>
+        <div>
+          <strong>Ближайший конкурс</strong>
+          <div id="nextOlympiad">Загрузка…</div>
+        </div>
+        <button class="btn btn--small" type="button" data-section="olympiads">Весь список →</button>
+      </div>
+    </section>
+
+    <!-- ===================== РАСПИСАНИЕ ===================== -->
+    <section class="page" id="schedule" aria-labelledby="scheduleTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">план на неделю</span>
+          <h2 id="scheduleTitle">Расписание уроков</h2>
+        </div>
+        <span class="section-head__meta">5–11 классы · выбор класса и дня</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3>Звонки и перемены</h3>
+          <span class="panel__hint">07 / уроков</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>№</th><th>Урок</th><th>Перемена</th></tr>
+            </thead>
+            <tbody id="bellsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3>Расписание класса</h3>
+          <span class="panel__hint">данные из script.js</span>
+        </div>
+        <div class="chips" id="classFilters" aria-label="Класс"></div>
+        <div class="tabs" id="dayTabs" role="tablist" aria-label="День недели"></div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only" id="lessonsCaption">Расписание уроков</caption>
+            <thead>
+              <tr><th>№</th><th>Время</th><th>Урок</th><th>Учитель</th><th>Кабинет</th></tr>
+            </thead>
+            <tbody id="lessonsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== МАТЕРИАЛЫ ===================== -->
+    <section class="page" id="materials" aria-labelledby="materialsTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">библиотека школы</span>
+          <h2 id="materialsTitle">Учебные материалы по классам</h2>
+        </div>
+        <label class="search">
+          <span class="search__label">поиск</span>
+          <input id="materialSearch" type="search" placeholder="название, предмет, формат…" aria-label="Поиск материалов">
+        </label>
+      </div>
+
+      <div class="chips chips--audience" id="audienceFilters" aria-label="Фильтр по классу"></div>
+      <div class="chips chips--formats" id="formatFilters" aria-label="Фильтр по формату"></div>
+
+      <p class="folder-line">
+        папка <code>files/</code> · всего <span id="materialCount">—</span> ·
+        показано <strong id="materialShown">—</strong> ·
+        карточка «демо» скачивает образец файла
+      </p>
+      <div class="grid grid--materials" id="materialsGrid"></div>
+      <div class="empty-state" id="materialsEmpty" hidden>Ничего не нашлось. Попробуйте другое слово или сбросьте фильтры.</div>
+    </section>
+
+    <!-- ===================== ДНЕВНИК ===================== -->
+    <section class="page" id="diary" aria-labelledby="diaryTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">электронный дневник</span>
+          <h2 id="diaryTitle">Дневник по информатике</h2>
+        </div>
+        <span class="section-head__meta" id="diaryMeta">7–11 классы · I четверть</span>
+      </div>
+
+      <div class="chips" id="diaryClassFilters" aria-label="Класс дневника"></div>
+
+      <div class="diary-tools">
+        <button class="btn btn--small" id="exportDiaryBtn" type="button" hidden>Скачать журнал (Excel)</button>
+        <button class="btn btn--small" id="resetDiaryBtn" type="button" hidden>Сбросить правки</button>
+        <span class="diary-tools__hint" id="diaryToolsHint">Журнал обезличен: ученики обозначены кодами</span>
+      </div>
+
+      <div class="diary-summary" id="diarySummary"></div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3>Журнал оценок</h3>
+          <span class="panel__hint">наведите на дату — тема урока</span>
+        </div>
+        <div class="table-wrap">
+          <table class="journal">
+            <caption class="sr-only" id="diaryCaption">Журнал оценок по информатике</caption>
+            <thead id="diaryHead"></thead>
+            <tbody id="diaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3>Домашние задания</h3>
+          <span class="panel__hint">по урокам четверти</span>
+        </div>
+        <div class="homework" id="diaryHomework"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ПРОЕКТЫ ===================== -->
+    <section class="page" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">сделано учениками</span>
+          <h2 id="projectsTitle">Галерея проектов</h2>
+        </div>
+        <span class="section-head__meta">5 работ · 7–11 классы</span>
+      </div>
+
+      <div class="chips" id="projectFilters" aria-label="Фильтр по темам"></div>
+      <div class="grid grid--projects" id="projectsGrid"></div>
+    </section>
+
+    <!-- ===================== ОЛИМПИАДЫ И КОНКУРСЫ ===================== -->
+    <section class="page" id="olympiads" aria-labelledby="olympiadsTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">календарь</span>
+          <h2 id="olympiadsTitle">Олимпиады и конкурсы</h2>
+        </div>
+        <span class="section-head__meta">даты уточняются на сайте организатора</span>
+      </div>
+
+      <div class="olympiad-list" id="olympiadsList"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer__copy">
+        © <span id="year">2026</span> · цифровая образовательная среда школы
+      </div>
+    </div>
+  </footer>
+
+  <div class="assistant" id="assistant">
+    <section class="assistant__panel" id="assistantPanel" aria-label="Ассистент" hidden>
+      <header class="assistant__head">
+        <div class="assistant__avatar" aria-hidden="true">✦</div>
+        <div>
+          <strong>Ассистент</strong>
+          <small>ученикам · родителям · учителям</small>
+        </div>
+        <button class="assistant__close" id="assistantClose" type="button" aria-label="Закрыть ассистента">×</button>
+      </header>
+      <div class="assistant__messages" id="assistantMessages" role="log" aria-live="polite"></div>
+      <div class="assistant__quick" id="assistantQuick"></div>
+      <form class="assistant__form" id="assistantForm">
+        <label class="sr-only" for="assistantInput">Ваш вопрос</label>
+        <input id="assistantInput" type="text" autocomplete="off" maxlength="300" placeholder="Напишите вопрос…">
+        <button type="submit" aria-label="Отправить вопрос">→</button>
+      </form>
+    </section>
+
+    <button class="assistant__launcher" id="assistantLauncher" type="button"
+            aria-expanded="false" aria-controls="assistantPanel">
+      <span class="assistant__launcher-icon" aria-hidden="true">✦</span>
+      <span>Ассистент</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
